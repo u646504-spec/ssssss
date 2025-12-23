@@ -1,0 +1,739 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(135deg, #0a2a43 0%, #1a1a2e 100%);
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Фоновые снежинки */
+.snowflakes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    color: #fff;
+    font-size: 1.5em;
+    opacity: 0.8;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+/* Создаем разные снежинки */
+.snowflake:nth-child(1) {
+    left: 10%;
+    animation-duration: 10s;
+    animation-delay: 0s;
+}
+.snowflake:nth-child(2) {
+    left: 20%;
+    animation-duration: 12s;
+    animation-delay: 1s;
+}
+.snowflake:nth-child(3) {
+    left: 30%;
+    animation-duration: 15s;
+    animation-delay: 2s;
+}
+.snowflake:nth-child(4) {
+    left: 40%;
+    animation-duration: 9s;
+    animation-delay: 3s;
+}
+.snowflake:nth-child(5) {
+    left: 50%;
+    animation-duration: 11s;
+    animation-delay: 4s;
+}
+.snowflake:nth-child(6) {
+    left: 60%;
+    animation-duration: 14s;
+    animation-delay: 5s;
+}
+.snowflake:nth-child(7) {
+    left: 70%;
+    animation-duration: 8s;
+    animation-delay: 6s;
+}
+.snowflake:nth-child(8) {
+    left: 80%;
+    animation-duration: 13s;
+    animation-delay: 7s;
+}
+.snowflake:nth-child(9) {
+    left: 90%;
+    animation-duration: 10s;
+    animation-delay: 8s;
+}
+.snowflake:nth-child(10) {
+    left: 95%;
+    animation-duration: 12s;
+    animation-delay: 9s;
+}
+
+/* Гирлянды по сторонам */
+.garland {
+    position: fixed;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.garland-top {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #ff0000,
+        #ff0000 15px,
+        #ffff00 15px,
+        #ffff00 30px,
+        #00ff00 30px,
+        #00ff00 45px,
+        #00ffff 45px,
+        #00ffff 60px,
+        #ff00ff 60px,
+        #ff00ff 75px
+    );
+    box-shadow: 
+        0 0 5px #fff,
+        0 0 10px #ff0000,
+        0 0 15px #ffff00,
+        0 0 20px #00ff00;
+    animation: twinkle 2s infinite alternate;
+}
+
+.garland-bottom {
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: repeating-linear-gradient(
+        90deg,
+        #ff00ff,
+        #ff00ff 15px,
+        #00ffff 15px,
+        #00ffff 30px,
+        #00ff00 30px,
+        #00ff00 45px,
+        #ffff00 45px,
+        #ffff00 60px,
+        #ff0000 60px,
+        #ff0000 75px
+    );
+    box-shadow: 
+        0 0 5px #fff,
+        0 0 10px #ff00ff,
+        0 0 15px #00ffff,
+        0 0 20px #00ff00;
+    animation: twinkle 2s infinite alternate-reverse;
+}
+
+.garland-left {
+    top: 0;
+    left: 0;
+    width: 12px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        #ff0000,
+        #ff0000 15px,
+        #ffff00 15px,
+        #ffff00 30px,
+        #00ff00 30px,
+        #00ff00 45px,
+        #00ffff 45px,
+        #00ffff 60px,
+        #ff00ff 60px,
+        #ff00ff 75px
+    );
+    box-shadow: 
+        0 0 5px #fff,
+        0 0 10px #ff0000,
+        0 0 15px #ffff00,
+        0 0 20px #00ff00;
+    animation: twinkle-side 2s infinite alternate;
+}
+
+.garland-right {
+    top: 0;
+    right: 0;
+    width: 12px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        #ff00ff,
+        #ff00ff 15px,
+        #00ffff 15px,
+        #00ffff 30px,
+        #00ff00 30px,
+        #00ff00 45px,
+        #ffff00 45px,
+        #ffff00 60px,
+        #ff0000 60px,
+        #ff0000 75px
+    );
+    box-shadow: 
+        0 0 5px #fff,
+        0 0 10px #ff00ff,
+        0 0 15px #00ffff,
+        0 0 20px #00ff00;
+    animation: twinkle-side 2s infinite alternate-reverse;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.8;
+        filter: brightness(1);
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.5);
+    }
+}
+
+@keyframes twinkle-side {
+    0%, 100% {
+        opacity: 0.8;
+        filter: brightness(1);
+        box-shadow: 
+            0 0 5px #fff,
+            0 0 10px #ff0000,
+            0 0 15px #ffff00,
+            0 0 20px #00ff00;
+    }
+    50% {
+        opacity: 1;
+        filter: brightness(1.5);
+        box-shadow: 
+            0 0 8px #fff,
+            0 0 16px #ff0000,
+            0 0 24px #ffff00,
+            0 0 32px #00ff00,
+            0 0 40px #00ffff;
+    }
+}
+
+/* Основной контейнер */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 3;
+}
+
+/* Шапка */
+.header {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    margin-bottom: 30px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.title {
+    font-family: 'Mountains of Christmas', cursive;
+    font-size: 3rem;
+    color: #ffcc00;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #aaddff;
+    opacity: 0.9;
+}
+
+/* Таймер */
+.timer-section {
+    text-align: center;
+    padding: 30px;
+    background: rgba(0, 40, 85, 0.6);
+    border-radius: 20px;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.timer-section h2 {
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    color: #4fc3f7;
+}
+
+.timer {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.time-unit {
+    background: rgba(0, 20, 40, 0.8);
+    padding: 20px 15px;
+    border-radius: 15px;
+    min-width: 120px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s;
+}
+
+.time-unit:hover {
+    transform: translateY(-5px);
+}
+
+.time-value {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #ffcc00;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+    font-family: 'Mountains of Christmas', cursive;
+}
+
+.time-label {
+    font-size: 1.1rem;
+    color: #aaddff;
+    margin-top: 5px;
+}
+
+.btn-reset {
+    background: linear-gradient(135deg, #ff3366, #ff6633);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+}
+
+.btn-reset:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 51, 102, 0.6);
+}
+
+/* Интерактивные элементы */
+.interactive-section {
+    margin-bottom: 40px;
+}
+
+.interactive-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ffcc00;
+}
+
+.instructions {
+    text-align: center;
+    color: #aaddff;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+.interactive-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.interactive-item {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 15px;
+    padding: 25px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.interactive-item:hover {
+    transform: translateY(-10px);
+    border-color: #4fc3f7;
+    box-shadow: 0 10px 20px rgba(79, 195, 247, 0.3);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.interactive-item.active {
+    border-color: #ffcc00;
+    box-shadow: 0 10px 20px rgba(255, 204, 0, 0.4);
+    background: rgba(255, 204, 0, 0.05);
+}
+
+.item-icon {
+    font-size: 3.5rem;
+    margin-bottom: 15px;
+    color: #4fc3f7;
+    transition: all 0.3s;
+}
+
+.interactive-item:hover .item-icon {
+    transform: scale(1.2);
+}
+
+.interactive-item.active .item-icon {
+    color: #ffcc00;
+}
+
+.interactive-item h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.interactive-item p {
+    color: #aaddff;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.status {
+    background: rgba(0, 0, 0, 0.3);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #ffcc00;
+    margin-top: auto;
+}
+
+/* Журнал действий */
+.log-section {
+    margin-bottom: 40px;
+}
+
+.log-section h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #4fc3f7;
+}
+
+.log-container {
+    background: rgba(0, 20, 40, 0.7);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.log-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 15px;
+    background: rgba(0, 40, 85, 0.8);
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+.log-entries {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+
+.log-entry {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    transition: background 0.3s;
+}
+
+.log-entry:nth-child(even) {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.log-entry:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-clear {
+    background: rgba(255, 51, 102, 0.8);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 auto;
+}
+
+.btn-clear:hover {
+    background: rgba(255, 51, 102, 1);
+    transform: translateY(-2px);
+}
+
+/* Счётчик */
+.counter-section {
+    margin-bottom: 40px;
+}
+
+.counter-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background: linear-gradient(135deg, rgba(255, 204, 0, 0.1), rgba(79, 195, 247, 0.1));
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.counter-icon {
+    font-size: 4rem;
+    color: #ffcc00;
+}
+
+.counter-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: #aaddff;
+}
+
+.counter-value {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #ffcc00;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.7);
+    font-family: 'Mountains of Christmas', cursive;
+}
+
+/* Подвал */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    background: rgba(0, 20, 40, 0.8);
+    border-radius: 20px;
+    margin-top: 40px;
+}
+
+.footer p {
+    margin-bottom: 10px;
+    color: #aaddff;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: #fff;
+    font-size: 1.5rem;
+    transition: all 0.3s;
+}
+
+.social-link:hover {
+    background: #ffcc00;
+    color: #0a2a43;
+    transform: translateY(-5px);
+}
+
+/* Модальное окно */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #1a1a2e, #0a2a43);
+    padding: 40px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    border: 2px solid #ffcc00;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #ffcc00;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close-modal:hover {
+    color: #ff3366;
+}
+
+.modal-icon {
+    font-size: 4rem;
+    color: #ffcc00;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #ffcc00;
+}
+
+.modal-content p {
+    margin-bottom: 15px;
+    color: #aaddff;
+}
+
+.gift-message {
+    font-size: 1.3rem;
+    color: #ffcc00;
+    font-weight: bold;
+    padding: 15px;
+    background: rgba(255, 204, 0, 0.1);
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.btn-modal {
+    background: linear-gradient(135deg, #ffcc00, #ff9900);
+    color: #0a2a43;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 20px;
+}
+
+.btn-modal:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 204, 0, 0.5);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .title {
+        font-size: 2.2rem;
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .timer {
+        gap: 10px;
+    }
+    
+    .time-unit {
+        min-width: 80px;
+        padding: 15px 10px;
+    }
+    
+    .time-value {
+        font-size: 2.5rem;
+    }
+    
+    .interactive-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .counter-card {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+    
+    .garland-left, .garland-right {
+        display: none;
+    }
+}
+
+/* Анимации для интерактивных элементов */
+@keyframes tree-lights {
+    0% { color: #ff0000; }
+    25% { color: #ffff00; }
+    50% { color: #00ff00; }
+    75% { color: #00ffff; }
+    100% { color: #ff00ff; }
+}
+
+@keyframes snowman-build {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes gift-open {
+    0% { transform: scale(0.8); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+@keyframes fireworks {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bell-ring {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(15deg); }
+    75% { transform: rotate(-15deg); }
+}

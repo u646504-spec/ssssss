@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Волшебный Новый Год</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Фоновые снежинки -->
+    <div class="snowflakes" aria-hidden="true">
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+        <div class="snowflake">❅</div>
+        <div class="snowflake">❆</div>
+        <div class="snowflake">❄</div>
+    </div>
+    
+    <!-- Гирлянды по сторонам -->
+    <div class="garland garland-top"></div>
+    <div class="garland garland-right"></div>
+    <div class="garland garland-bottom"></div>
+    <div class="garland garland-left"></div>
+    
+    <div class="container">
+        <!-- Шапка -->
+        <header class="header">
+            <h1 class="title"><i class="fas fa-tree"></i> С Новым 2026 Годом! <i class="fas fa-gift"></i></h1>
+            <p class="subtitle">Пусть этот год принесёт счастье и удачу!</p>
+        </header>
+        
+        <!-- Основной контент -->
+        <main class="main-content">
+            <!-- Таймер до Нового года -->
+            <section class="timer-section">
+                <h2><i class="fas fa-clock"></i> До Нового года осталось:</h2>
+                <div class="timer">
+                    <div class="time-unit">
+                        <div class="time-value" id="days">00</div>
+                        <div class="time-label">дней</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="hours">00</div>
+                        <div class="time-label">часов</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="minutes">00</div>
+                        <div class="time-label">минут</div>
+                    </div>
+                    <div class="time-unit">
+                        <div class="time-value" id="seconds">00</div>
+                        <div class="time-label">секунд</div>
+                    </div>
+                </div>
+                <button class="btn-reset" id="resetTimer">
+                    <i class="fas fa-redo"></i> Сбросить анимацию
+                </button>
+            </section>
+            
+            <!-- Пять интерактивных элементов -->
+            <section class="interactive-section">
+                <h2><i class="fas fa-star"></i> Новогодние чудеса</h2>
+                <p class="instructions">Нажмите на элементы ниже, чтобы увидеть волшебство!</p>
+                
+                <div class="interactive-grid">
+                    <!-- Элемент 1: Ёлка с огнями -->
+                    <div class="interactive-item" id="item1" data-action="tree">
+                        <div class="item-icon">
+                            <i class="fas fa-tree"></i>
+                        </div>
+                        <h3>Зажги ёлку</h3>
+                        <p>Нажмите, чтобы зажечь гирлянду на ёлке</p>
+                        <div class="status" id="status1">Выключено</div>
+                    </div>
+                    
+                    <!-- Элемент 2: Снеговик -->
+                    <div class="interactive-item" id="item2" data-action="snowman">
+                        <div class="item-icon">
+                            <i class="far fa-snowman"></i>
+                        </div>
+                        <h3>Построить снеговика</h3>
+                        <p>Нажмите, чтобы построить снеговика</p>
+                        <div class="status" id="status2">Не построен</div>
+                    </div>
+                    
+                    <!-- Элемент 3: Подарок -->
+                    <div class="interactive-item" id="item3" data-action="gift">
+                        <div class="item-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <h3>Открыть подарок</h3>
+                        <p>Нажмите, чтобы открыть новогодний подарок</p>
+                        <div class="status" id="status3">Закрыто</div>
+                    </div>
+                    
+                    <!-- Элемент 4: Фейерверк -->
+                    <div class="interactive-item" id="item4" data-action="fireworks">
+                        <div class="item-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <h3>Запустить фейерверк</h3>
+                        <p>Нажмите, чтобы запустить праздничный салют</p>
+                        <div class="status" id="status4">Не запущен</div>
+                    </div>
+                    
+                    <!-- Элемент 5: Колокольчик -->
+                    <div class="interactive-item" id="item5" data-action="bell">
+                        <div class="item-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Позвонить в колокольчик</h3>
+                        <p>Нажмите, чтобы услышать новогодний звон</p>
+                        <div class="status" id="status5">Не звонит</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Журнал действий -->
+            <section class="log-section">
+                <h2><i class="fas fa-clipboard-list"></i> Журнал волшебства</h2>
+                <div class="log-container">
+                    <div class="log-header">
+                        <span>Действие</span>
+                        <span>Время</span>
+                    </div>
+                    <div class="log-entries" id="actionLog">
+                        <div class="log-entry">Журнал действий пуст. Начните взаимодействовать с элементами!</div>
+                    </div>
+                    <button class="btn-clear" id="clearLog">
+                        <i class="fas fa-trash"></i> Очистить журнал
+                    </button>
+                </div>
+            </section>
+            
+            <!-- Счётчик нажатий -->
+            <section class="counter-section">
+                <div class="counter-card">
+                    <div class="counter-icon">
+                        <i class="fas fa-hand-pointer"></i>
+                    </div>
+                    <div class="counter-info">
+                        <h3>Всего выполнено действий:</h3>
+                        <div class="counter-value" id="totalActions">0</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Подвал -->
+        <footer class="footer">
+            <p>Сницкий Никита лох</p>
+            <p>© 2026 Волшебный Новый Год. Все права защищены.</p>
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Модальное окно для подарка -->
+    <div class="modal" id="giftModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-icon">
+                <i class="fas fa-gift"></i>
+            </div>
+            <h2>🎁 Поздравляем! 🎁</h2>
+            <p>Вы открыли волшебный новогодний подарок!</p>
+            <p class="gift-message" id="giftMessage">Ваш подарок: Новогоднее настроение на весь год!</p>
+            <button class="btn-modal" id="closeGift">Закрыть</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
